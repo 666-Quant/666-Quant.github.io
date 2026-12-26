@@ -12,7 +12,7 @@
     .nv-bg {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 0;
       overflow: hidden;
       pointer-events: none;
       background: radial-gradient(120% 90% at 70% 0%, #ff0000, #050505 70%);
@@ -32,7 +32,7 @@
     .nv-bg-dim {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       pointer-events: none;
       background: rgba(0, 0, 0, 0.55);
     }
@@ -69,6 +69,7 @@
     .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
     .mono { font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace; }
 
+    main, footer { position: relative; z-index: 2; }
     header {
       position: sticky;
       top: 0;
