@@ -7,9 +7,33 @@
   <title>İtz4larp — quant developer</title>
   <meta name="description" content="Quant developer focused on Rust orderflow, tick/L2 data and backtesting tooling.">
   <style>
+
+    @keyframes lab-grid-move {
+      from { background-position: 0 0; }
+      to { background-position: 40px 40px; }
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.7;
+      background-image:
+        linear-gradient(rgba(237, 237, 237, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(237, 237, 237, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: lab-grid-move 12s linear infinite;
+      pointer-events: none;
+    }
+    .bg-fade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 7, 8, 0.2) 0%, rgba(7, 7, 8, 0.9) 100%);
+      pointer-events: none;
+    }
     :root {
-      --bg: #0b0b0c;
-      --page: #101011;
+      --bg: #070708;
+      --page: #0c0c0d;
       --card: #111113;
       --raised: #17171a;
       --line: rgba(237, 237, 237, 0.08);
@@ -17,7 +41,7 @@
       --text: #ededed;
       --sub: #a1a1a6;
       --muted: #85858b;
-      --teal: #4fb3a5;
+      --teal: #ededed;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
@@ -38,7 +62,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(11, 11, 12, 0.86);
+      background: rgba(7, 7, 8, 0.82);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -66,7 +90,7 @@
       padding: 8px 14px; border-radius: 8px; font-size: 13px;
       transition: border-color 160ms var(--ease), background 160ms var(--ease);
     }
-    .nav-cta:hover { border-color: rgba(79, 179, 165, 0.55); background: #1c1c20; }
+    .nav-cta:hover { border-color: rgba(237, 237, 237, 0.35); background: #1c1c20; }
     @media (max-width: 720px) {
       nav a:not(.nav-cta) { display: none; }
       .wrap { width: min(1120px, calc(100% - 32px)); }
@@ -118,7 +142,7 @@
       border: 1px solid var(--line); border-radius: 14px; background: var(--card);
       padding: 22px; transition: border-color 180ms var(--ease), background 180ms var(--ease);
     }
-    .card:hover { border-color: rgba(79, 179, 165, 0.35); background: #121215; }
+    .card:hover { border-color: rgba(237, 237, 237, 0.25); background: #121215; }
     .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
     .card p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.65; }
     .card .icon {
@@ -148,7 +172,7 @@
       border: 1px solid var(--line); background: var(--raised); color: var(--sub);
       font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; white-space: nowrap;
     }
-    .tag.teal { color: var(--teal); border-color: rgba(79, 179, 165, 0.35); background: rgba(79, 179, 165, 0.08); }
+    .tag.teal { color: var(--teal); border-color: rgba(237, 237, 237, 0.25); background: rgba(237, 237, 237, 0.06); }
     @media (max-width: 760px) {
       .work-card { grid-template-columns: 64px 1fr; }
       .work-card img { width: 56px; height: 56px; border-radius: 14px; }
@@ -169,7 +193,7 @@
       border: 1px solid var(--line); border-radius: 12px; background: var(--card);
       padding: 18px 20px; transition: border-color 160ms var(--ease);
     }
-    .link-card:hover { border-color: rgba(79, 179, 165, 0.35); }
+    .link-card:hover { border-color: rgba(237, 237, 237, 0.25); }
     .link-card strong { display: block; font-size: 14px; font-weight: 500; }
     .link-card span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
     .arrow { color: var(--muted); font-family: "Geist Mono", ui-monospace, monospace; }
@@ -180,6 +204,8 @@
   </style>
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-fade" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="İtz4larp home">
