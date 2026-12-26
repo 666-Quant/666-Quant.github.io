@@ -3,10 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#050505">
   <title>İtz4larp — quant developer</title>
   <meta name="description" content="Quant developer focused on Rust orderflow, tick/L2 data and backtesting tooling.">
   <style>
+    @font-face {
+      font-family: "Geist";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/geist.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/geist-mono.woff2") format("woff2");
+    }
 
     /* Exact Novate "Ink Smoke" backdrop from the Orderflow site. */
     .nv-bg {
@@ -61,7 +75,8 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: Geist, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-feature-settings: "ss01", "cv11";
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -314,7 +329,7 @@
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <img class="hero-banner" src="assets/banner-glass.svg" alt="İtz4larp — quant developer, Rust, orderflow, backtesting">
+        <img class="hero-banner" src="assets/banner-glass.png" alt="İtz4larp — quant developer, Rust, orderflow, backtesting">
         <div class="hero-copy">
           <div class="eyebrow">Quant developer</div>
           <h1>Small, exact tools for orderflow and backtesting.</h1>
@@ -425,43 +440,43 @@
         </div>
         <div class="gallery-grid">
           <a class="gallery-item" data-slot="card" href="assets/banners/01-frosted.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/01-frosted.svg" alt="Frosted glass banner">
+            <img src="assets/banners/01-frosted.png" alt="Frosted glass banner">
             <span>01 · Frosted</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/02-capsule.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/02-capsule.svg" alt="Capsule glass banner">
+            <img src="assets/banners/02-capsule.png" alt="Capsule glass banner">
             <span>02 · Capsule</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/03-tiles.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/03-tiles.svg" alt="Tiles glass banner">
+            <img src="assets/banners/03-tiles.png" alt="Tiles glass banner">
             <span>03 · Tiles</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/04-dock.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/04-dock.svg" alt="Dock glass banner">
+            <img src="assets/banners/04-dock.png" alt="Dock glass banner">
             <span>04 · Dock</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/05-terminal.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/05-terminal.svg" alt="Terminal glass banner">
+            <img src="assets/banners/05-terminal.png" alt="Terminal glass banner">
             <span>05 · Terminal</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/06-layers.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/06-layers.svg" alt="Layers glass banner">
+            <img src="assets/banners/06-layers.png" alt="Layers glass banner">
             <span>06 · Layers</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/07-chrome.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/07-chrome.svg" alt="Chrome glass banner">
+            <img src="assets/banners/07-chrome.png" alt="Chrome glass banner">
             <span>07 · Chrome</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/08-depth.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/08-depth.svg" alt="Depth glass banner">
+            <img src="assets/banners/08-depth.png" alt="Depth glass banner">
             <span>08 · Depth</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/09-monogram.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/09-monogram.svg" alt="Monogram glass banner">
+            <img src="assets/banners/09-monogram.png" alt="Monogram glass banner">
             <span>09 · Monogram</span>
           </a>
           <a class="gallery-item" data-slot="card" href="assets/banners/10-aurora.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/10-aurora.svg" alt="Aurora glass banner">
+            <img src="assets/banners/10-aurora.png" alt="Aurora glass banner">
             <span>10 · Aurora</span>
           </a>
         </div>
