@@ -88,8 +88,7 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
     .brand-mark {
       width: 28px; height: 28px; border-radius: 8px;
-      background: var(--text); display: grid; place-items: center;
-      color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: 0;
+      object-fit: cover; background: #ffffff; display: block;
     }
     nav { display: flex; align-items: center; gap: 6px; }
     nav a {
@@ -213,23 +212,101 @@
 
     footer { padding: 28px 0 40px; color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* Real Novate widget classes copied from the Orderflow site (novate.css). */
+    .nv-root [data-slot="card"] {
+      --nv-border-a: 0.07;
+      position: relative;
+      background: rgba(255, 255, 255, 0.012) !important;
+      backdrop-filter: blur(3px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.0385);
+      border-radius: 18px !important;
+      box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.051),
+        0 18px 50px -24px rgba(0, 0, 0, 0.702);
+    }
+    .nv-root [data-slot="card"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, calc(var(--nv-border-a) * 3.2)),
+        rgba(255, 255, 255, calc(var(--nv-border-a) * 0.4)) 34%,
+        transparent 58%,
+        rgba(255, 255, 255, calc(var(--nv-border-a) * 1.4))
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+    .nv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .nv-chip b { color: #ffffff; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .nv-section {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: -4px 2px 12px;
+    }
+    .nv-section h2 { color: var(--text); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    .nv-section span { color: var(--muted); font-size: 12px; }
+    .nv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--sub);
+      font-size: 13px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    a.nv-pill:hover { border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.07); color: var(--text); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .gallery-item { padding: 10px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+    .gallery-item img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .gallery-item span { font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+    @media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="nv-root">
   <div class="nv-bg" aria-hidden="true"><canvas id="nv-bg-canvas" class="nv-bg-canvas"></canvas></div>
   <div class="nv-bg-dim" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="İtz4larp home">
-        <span class="brand-mark">İA</span>
+        <img class="brand-mark" src="assets/avatar.png" alt="" width="28" height="28">
         <span>İtz4larp</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus</a>
         <a href="#work">Work</a>
+        <a href="#gallery">Gallery</a>
         <a href="#links">Links</a>
-        <a class="nav-cta" href="https://github.com/turgutcaibre00-svg" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="nv-pill" href="https://github.com/turgutcaibre00-svg" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -255,7 +332,7 @@
 
     <section id="about">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head nv-section">
           <h2>About</h2>
           <span class="section-note">01 / profile</span>
         </div>
@@ -271,7 +348,7 @@
               its assumptions.
             </p>
           </div>
-          <div class="facts" aria-label="Quick facts">
+          <div class="facts" data-slot="card" aria-label="Quick facts">
             <div class="fact"><span>Focus</span><span>Rust · orderflow · backtesting</span></div>
             <div class="fact"><span>Data</span><span>tick · L1 · L2 depth</span></div>
             <div class="fact"><span>Studies</span><span>options pricing · multi-leg backtests</span></div>
@@ -283,27 +360,27 @@
 
     <section id="focus">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head nv-section">
           <h2>Focus</h2>
           <span class="section-note">02 / what I build</span>
         </div>
         <div class="cards">
-          <article class="card">
+          <article class="card" data-slot="card">
             <div class="icon mono">{ }</div>
             <h3>Backtesting engines</h3>
             <p>Event-sparse bar and tick simulation with explicit, deterministic execution semantics and parity tests.</p>
           </article>
-          <article class="card">
+          <article class="card" data-slot="card">
             <div class="icon mono">▤</div>
             <h3>Orderflow &amp; L2</h3>
             <p>Microprice, order-book imbalance, OFI, depth imbalance, trade-flow features and depth-sweep fills.</p>
           </article>
-          <article class="card">
+          <article class="card" data-slot="card">
             <div class="icon mono">∂</div>
             <h3>Options</h3>
             <p>Black-Scholes pricing, greeks, implied volatility and multi-leg structures with settlement logic.</p>
           </article>
-          <article class="card">
+          <article class="card" data-slot="card">
             <div class="icon mono">∑</div>
             <h3>Research plumbing</h3>
             <p>Parameter sweeps, walk-forward, Monte Carlo, DSR/PBO validation and Parquet/Arrow data pipelines.</p>
@@ -314,11 +391,11 @@
 
     <section id="work">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head nv-section">
           <h2>Selected work</h2>
           <span class="section-note">03 / open source</span>
         </div>
-        <article class="work-card">
+        <article class="work-card" data-slot="card">
           <img src="assets/kolibribt-icon.svg" alt="KolibriBT icon">
           <div>
             <h3>KolibriBT</h3>
@@ -340,40 +417,91 @@
       </div>
     </section>
 
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head nv-section">
+          <h2>Banner studies</h2>
+          <span class="section-note">04 / glass + orderflow smoke</span>
+        </div>
+        <div class="gallery-grid">
+          <a class="gallery-item" data-slot="card" href="assets/banners/01-frosted.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/01-frosted.svg" alt="Frosted glass banner">
+            <span>01 · Frosted</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/02-capsule.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/02-capsule.svg" alt="Capsule glass banner">
+            <span>02 · Capsule</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/03-tiles.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/03-tiles.svg" alt="Tiles glass banner">
+            <span>03 · Tiles</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/04-dock.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/04-dock.svg" alt="Dock glass banner">
+            <span>04 · Dock</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/05-terminal.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/05-terminal.svg" alt="Terminal glass banner">
+            <span>05 · Terminal</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/06-layers.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/06-layers.svg" alt="Layers glass banner">
+            <span>06 · Layers</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/07-chrome.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/07-chrome.svg" alt="Chrome glass banner">
+            <span>07 · Chrome</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/08-depth.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/08-depth.svg" alt="Depth glass banner">
+            <span>08 · Depth</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/09-monogram.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/09-monogram.svg" alt="Monogram glass banner">
+            <span>09 · Monogram</span>
+          </a>
+          <a class="gallery-item" data-slot="card" href="assets/banners/10-aurora.svg" target="_blank" rel="noreferrer">
+            <img src="assets/banners/10-aurora.svg" alt="Aurora glass banner">
+            <span>10 · Aurora</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="toolbox">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head nv-section">
           <h2>Toolbox</h2>
-          <span class="section-note">04 / used in practice</span>
+          <span class="section-note">05 / used in practice</span>
         </div>
         <div class="badges">
-          <span class="badge"><span class="dot"></span>Rust</span>
-          <span class="badge"><span class="dot"></span>Python</span>
-          <span class="badge"><span class="dot"></span>NumPy</span>
-          <span class="badge"><span class="dot"></span>pandas</span>
-          <span class="badge"><span class="dot"></span>Apache Arrow</span>
-          <span class="badge"><span class="dot"></span>Parquet</span>
-          <span class="badge"><span class="dot"></span>TypeScript</span>
-          <span class="badge"><span class="dot"></span>Next.js</span>
+          <span class="nv-chip">Rust</span>
+          <span class="nv-chip">Python</span>
+          <span class="nv-chip">NumPy</span>
+          <span class="nv-chip">pandas</span>
+          <span class="nv-chip">Apache Arrow</span>
+          <span class="nv-chip">Parquet</span>
+          <span class="nv-chip">TypeScript</span>
+          <span class="nv-chip">Next.js</span>
         </div>
       </div>
     </section>
 
     <section id="links">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head nv-section">
           <h2>Links</h2>
-          <span class="section-note">05 / elsewhere</span>
+          <span class="section-note">06 / elsewhere</span>
         </div>
         <div class="links">
-          <a class="link-card" href="https://github.com/turgutcaibre00-svg" target="_blank" rel="noreferrer">
+          <a class="link-card" data-slot="card" href="https://github.com/turgutcaibre00-svg" target="_blank" rel="noreferrer">
             <div>
               <strong>GitHub</strong>
               <span>turgutcaibre00-svg · repositories</span>
             </div>
             <span class="arrow">↗</span>
           </a>
-          <a class="link-card" href="https://github.com/turgutcaibre00-svg/turgutcaibre00-svg" target="_blank" rel="noreferrer">
+          <a class="link-card" data-slot="card" href="https://github.com/turgutcaibre00-svg/turgutcaibre00-svg" target="_blank" rel="noreferrer">
             <div>
               <strong>Profile README</strong>
               <span>profile repository</span>
@@ -388,7 +516,7 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© 2026 İtz4larp</span>
-      <span class="mono">ink smoke · dark · static HTML/CSS</span>
+      <span class="mono">orderflow ink smoke · novate cards · static HTML/CSS</span>
     </div>
   </footer>
 
