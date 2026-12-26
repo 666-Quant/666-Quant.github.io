@@ -299,11 +299,6 @@
       transition: color 0.2s, background 0.2s, border-color 0.2s;
     }
     a.nv-pill:hover { border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.07); color: var(--text); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .gallery-item { padding: 10px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
-    .gallery-item img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-    .gallery-item span { font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); }
-    @media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="nv-root">
@@ -319,7 +314,6 @@
         <a href="#about">About</a>
         <a href="#focus">Focus</a>
         <a href="#work">Work</a>
-        <a href="#gallery">Gallery</a>
         <a href="#links">Links</a>
         <a class="nv-pill" href="https://github.com/666-Quant" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
@@ -429,57 +423,6 @@
             <span class="tag">MIT</span>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <div class="wrap">
-        <div class="section-head nv-section">
-          <h2>Banner studies</h2>
-          <span class="section-note">04 / glass + orderflow smoke</span>
-        </div>
-        <div class="gallery-grid">
-          <a class="gallery-item" data-slot="card" href="assets/banners/01-frosted.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/01-frosted.png" alt="Frosted glass banner">
-            <span>01 · Frosted</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/02-capsule.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/02-capsule.png" alt="Capsule glass banner">
-            <span>02 · Capsule</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/03-tiles.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/03-tiles.png" alt="Tiles glass banner">
-            <span>03 · Tiles</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/04-dock.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/04-dock.png" alt="Dock glass banner">
-            <span>04 · Dock</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/05-terminal.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/05-terminal.png" alt="Terminal glass banner">
-            <span>05 · Terminal</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/06-layers.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/06-layers.png" alt="Layers glass banner">
-            <span>06 · Layers</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/07-chrome.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/07-chrome.png" alt="Chrome glass banner">
-            <span>07 · Chrome</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/08-depth.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/08-depth.png" alt="Depth glass banner">
-            <span>08 · Depth</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/09-monogram.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/09-monogram.png" alt="Monogram glass banner">
-            <span>09 · Monogram</span>
-          </a>
-          <a class="gallery-item" data-slot="card" href="assets/banners/10-aurora.svg" target="_blank" rel="noreferrer">
-            <img src="assets/banners/10-aurora.png" alt="Aurora glass banner">
-            <span>10 · Aurora</span>
-          </a>
-        </div>
       </div>
     </section>
 
