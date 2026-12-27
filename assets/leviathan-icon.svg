@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Leviathan icon">
+  <rect x="0" y="0" width="512" height="512" fill="#0b0b0c"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0b0b0c" stroke="#ededed" stroke-opacity="0.12" stroke-width="4"/>
+  <rect x="40" y="40" width="432" height="432" rx="84" fill="#111113" stroke="#ededed" stroke-opacity="0.08" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 250 C112 190 150 190 188 250 C226 310 264 310 302 250 C340 190 378 190 416 250"
+          stroke="#4fb3a5" stroke-width="10"/>
+    <path d="M74 292 C112 232 150 232 188 292 C226 352 264 352 302 292 C340 232 378 232 416 292"
+          stroke="#4fb3a5" stroke-opacity="0.38" stroke-width="5"/>
+    <path d="M96 170 L120 126 L144 162 L172 112 L196 158 L226 128 L252 170"
+          stroke="#ededed" stroke-opacity="0.9" stroke-width="5"/>
+    <path d="M256 176 L268 202 L296 206 L274 224 L280 252 L256 238 L232 252 L238 224 L216 206 L244 202 Z"
+          fill="#ededed" stroke="none"/>
+    <circle cx="188" cy="250" r="6" fill="#0b0b0c" stroke="none"/>
+    <circle cx="302" cy="250" r="6" fill="#0b0b0c" stroke="none"/>
+  </g>
+  <text x="256" y="430" text-anchor="middle" fill="#ededed" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="42" font-weight="600" letter-spacing="-1">Leviathan</text>
+  <text x="256" y="462" text-anchor="middle" fill="#85858b" font-family="'DejaVu Sans Mono', monospace" font-size="16" letter-spacing="1.5">PURE RUST ENGINE</text>
+</svg>

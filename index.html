@@ -182,6 +182,7 @@
       display: grid; grid-template-columns: 84px 1fr auto; gap: 24px; align-items: start;
       border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 24px;
     }
+    .work-card + .work-card { margin-top: 16px; }
     .work-card img { width: 74px; height: 74px; border-radius: 18px; border: 1px solid var(--line); background: #0b0b0c; }
     .work-card h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
     .work-card p { margin: 10px 0 0; color: var(--sub); font-size: 14px; line-height: 1.7; max-width: 66ch; }
@@ -420,6 +421,26 @@
           <div class="work-meta">
             <span class="tag teal">Rust core</span>
             <span class="tag">Python API</span>
+            <span class="tag">MIT</span>
+          </div>
+        </article>
+        <article class="work-card" data-slot="card">
+          <img src="assets/leviathan-icon.svg" alt="Leviathan icon">
+          <div>
+            <h3>Leviathan</h3>
+            <p>
+              Deterministic, ultra-fast pure-Rust Stage 2 execution and backtesting engine.
+              No Python: bit-exact Stage 2 parity, tick execution, L2/options primitives,
+              walk-forward, Monte Carlo, DSR/PBO and Gate A/B in a single binary.
+            </p>
+            <div class="work-links">
+              <a href="https://github.com/666-Quant/leviathan" target="_blank" rel="noreferrer">Repository ↗</a>
+              <a href="https://github.com/666-Quant/leviathan/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Release v0.1.0 ↗</a>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="tag teal">Pure Rust</span>
+            <span class="tag">No Python</span>
             <span class="tag">MIT</span>
           </div>
         </article>
